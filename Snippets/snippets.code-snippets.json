@@ -1,0 +1,29 @@
+{
+  "generator": "Code Snippets",
+  "date_created": "2026-12-12 17:22",
+  "snippets": [
+    {
+      "id": 5,
+      "name": "自訂頁尾版權文字",
+      "code": "add_shortcode( 'company_copyright', function () {\n    return '© ' . esc_html( wp_date( 'Y' ) ) . ' Blanca Studio 版權所有';\n} );",
+      "active": true,
+      "modified": "2026-12-12T17:18:25+00:00"
+    },
+    {
+      "id": 6,
+      "name": "登入頁 Logo 換成自己的",
+      "code": "add_action( 'login_enqueue_scripts', function () {\n$logo = get_stylesheet_directory_uri() . '/images/logo.png';\n\necho '<style>#login h1 a { background-image: url(' . esc_url( $logo ) . '); background-\nsize: contain; width: 200px; height: 80px; }</style>';\n\n} );\nadd_filter( 'login_headerurl', function () { return home_url(); } );\nadd_filter( 'login_headertext', function () { return get_bloginfo( 'name' ); } );",
+      "scope": "admin",
+      "active": true,
+      "modified": "2026-12-12T17:05:35+00:00"
+    },
+    {
+      "id": 7,
+      "name": "移除 WordPress 版本號",
+      "code": "remove_action( 'wp_head', 'wp_generator' );\nadd_filter( 'the_generator', '__return_empty_string' );",
+      "scope": "front-end",
+      "active": true,
+      "modified": "2026-12-12T17:19:52+00:00"
+    }
+  ]
+}
